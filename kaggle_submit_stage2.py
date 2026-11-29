@@ -21,7 +21,7 @@ from pathlib import Path
 
 def main():
     p = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
-    p.add_argument("action", choices=["smoke", "full", "eval", "listen", "mine"])
+    p.add_argument("action", choices=["smoke", "full", "eval", "listen", "listen_emotion", "mine"])
     p.add_argument("--adapter", action="append", default=[], help="eval/listen: label=repo:run_id:checkpoint (repeatable)")
     p.add_argument("--eval-name", help="eval: results folder under evaluations/")
     p.add_argument("--mine-name", help="mine: state/results folder under mining/")
@@ -42,7 +42,7 @@ def main():
     pushed = subprocess.run(["git", "branch", "-r", "--contains", ref], cwd=repo, capture_output=True, text=True).stdout
     if not pushed.strip():
         raise SystemExit(f"Commit {ref} is not on a pushed remote branch; push it first (Kaggle clones from GitHub)")
-    source = {"eval": "kaggle_eval_pron.ipynb", "listen": "kaggle_listen.ipynb", "mine": "kaggle_mine.ipynb"}.get(args.action, "kaggle_stage2.ipynb")
+    source = {"eval": "kaggle_eval_pron.ipynb", "listen": "kaggle_listen.ipynb", "listen_emotion": "kaggle_listen_emotion.ipynb", "mine": "kaggle_mine.ipynb"}.get(args.action, "kaggle_stage2.ipynb")
     notebook = json.loads((repo / source).read_text())
     replacements = {"REPO_REF = ": f'REPO_REF = "{ref}"', "EPOCH = ": f"EPOCH = {args.epoch}",
                     "TEST = ": f"TEST = {args.action == 'smoke'}", "SESSION_HOURS = ": f"SESSION_HOURS = {args.session_hours}"}
@@ -51,7 +51,7 @@ def main():
             raise SystemExit("mine needs --mine-name and exactly one --adapter")
         replacements["ADAPTERS = "] = f"ADAPTERS = {json.dumps(args.adapter, ensure_ascii=False)}"
         replacements["MINE_NAME = "] = f"MINE_NAME = {json.dumps(args.mine_name)}"
-    if args.action in ("eval", "listen"):
+    if args.action in ("eval", "listen", "listen_emotion"):
         if not args.adapter or (args.action == "eval" and not args.eval_name):
             raise SystemExit("eval needs --eval-name and at least one --adapter; listen needs at least one --adapter")
         replacements["ADAPTERS = "] = f"ADAPTERS = {json.dumps(args.adapter, ensure_ascii=False)}"
@@ -67,7 +67,7 @@ def main():
                     comment = line.split("  #", 1)[1].rstrip("\n") if "  #" in line else ""
                     lines[i] = new + ("  #" + comment if comment else "") + "\n"
         cell["source"] = lines
-    kernel = args.kernel or f"{user}/orpheus-urdu-stage2-{args.action}"
+    kernel = args.kernel or f"{user}/orpheus-urdu-stage2-{args.action.replace(chr(95), chr(45))}"
     if not kernel.startswith(user + "/"):
         raise SystemExit("Use a notebook owned by the authenticated Kaggle account")
     meta = dict(id=kernel, title=kernel.split("/")[1].replace("-", " "), code_file="kaggle_stage2.ipynb", language="python",

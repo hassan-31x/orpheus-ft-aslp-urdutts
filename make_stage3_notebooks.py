@@ -177,6 +177,19 @@ for TEST in STAGES:
 '''
 
 
+# The smoke run leaves ~5 GB checkpoints that would starve the full epoch of disk (Kaggle gives ~20 GB).
+SMOKE_CLEANUP = '''import shutil as _sh
+_src = RUN / "dataset_source.json"
+if _src.exists():
+    from hashlib import sha256 as _sha
+    _recipe = json.dumps(json.loads(_src.read_text())["recipe"], ensure_ascii=False, sort_keys=True, separators=(",", ":")).encode()
+    _sh.rmtree(Path(cfg["work_dir"]) / "datasets" / _sha(_recipe).hexdigest(), ignore_errors=True)
+_sh.rmtree(RUN, ignore_errors=True)
+subprocess.run(["df", "-h", "/kaggle/working"], check=True)
+'''
+
+
+
 def train_stage_body():
     config = text(6)
     config = replace_once(config, "cfg = stage2_plan.epoch_config(EPOCH, base, LEARNING_RATE)",
@@ -195,7 +208,7 @@ if TEST:
     config = replace_once(config, 'RUN = Path(cfg["work_dir"]) / "runs" / cfg["run_id"]\n',
                           'RUN = Path(cfg["work_dir"]) / "runs" / cfg["run_id"]\n' + skip)
     run = replace_once(text(9), 'print("Set TEST=False (EPOCH=2) and run again for the full second epoch.")',
-                       'print("Smoke test passed; the full epoch starts next.")')
+                       textwrap.indent(SMOKE_CLEANUP, " " * 8).lstrip() + ' ' * 8 + 'print("Smoke test passed; the full epoch starts next.")')
     body = config + "\n" + text(7) + "\n" + run
     return textwrap.indent(body, "    ")
 
