@@ -224,6 +224,62 @@ def build_train():
     return cells
 
 
+TRAIN4_INTRO = """# Urdu Orpheus stage 4: Urdu emotion tags, epochs 8-10 on the emotion-majority dataset (v7)
+
+**One run, no decisions.** Enable **GPU (T4)** and **Internet**, attach the `HF_TOKEN` secret (Add-ons > Secrets, a Hugging
+Face token with write access to the checkpoint repo), then **Save Version > Save & Run All**.
+
+What it does, in order, for each epoch in `EPOCHS` (default 8, 9, 10):
+1. A short smoke run (skipped when a passing receipt for this commit and settings already exists).
+2. The full epoch from the previous epoch's adapter (epoch 8 starts from the finished epoch-7 adapter) on
+   `urdu-orpheus-stage4-emotion-data` (7.3 h, about 75% emotion-tagged: all UrduSER actors plus ASLP emotion, small neutral replay).
+3. After a finished epoch the local checkpoints are deleted (they are on the Hub) so the next epoch has disk space.
+
+If Kaggle stops the session, **just run this notebook again**: finished epochs are skipped and an interrupted one resumes from
+its last verified checkpoint. Success: the status cell at the bottom shows `complete` for the last epoch.
+"""
+
+TRAIN4_LOOP_HEAD = '''
+# For each stage-4 epoch: smoke run, then the full epoch. A failure in either stops everything.
+from huggingface_hub import HfApi
+sys.path.insert(0, str(REPO))
+import stage2_plan as _plan
+STAGES = [True, False] if RUN_MODE == "smoke_then_full" else [RUN_MODE == "smoke"]
+for EPOCH in EPOCHS:
+    POINTER = _plan.load_data_pointer(os.environ["HF_TOKEN"], EPOCH)
+    print("Epoch", EPOCH, "dataset pointer:", POINTER)
+    _finished = HfApi().file_exists(HF_REPO_ID, f"runs/{_plan.run_id(EPOCH)}/latest.json") and RUN_MODE != "smoke"
+    for TEST in STAGES:
+'''
+
+EPOCH_CLEANUP = '''
+if not TEST and not AUDIT_ONLY:
+    _status = json.loads((RUN / "status.json").read_text()) if (RUN / "status.json").exists() else {}
+    if _status.get("status") != "complete":
+        raise RuntimeError(f"Epoch {EPOCH} did not finish ({_status.get('status')}); run this notebook again to resume it")
+    _backup = json.loads((RUN / "backup_status.json").read_text()) if (RUN / "backup_status.json").exists() else {}
+    if not _backup.get("remote_snapshot_current"):
+        raise RuntimeError(f"Epoch {EPOCH}: the Hub backup is not current ({_backup}); not deleting local checkpoints")
+    import shutil as _sh2
+    for _c in RUN.glob("checkpoint-*"):
+        _sh2.rmtree(_c, ignore_errors=True)
+    subprocess.run(["df", "-h", "/kaggle/working"], check=True)
+'''
+
+
+def build_train4():
+    body = textwrap.indent(train_stage_body() + "\n" + textwrap.indent(EPOCH_CLEANUP, "    "), "    ")
+    loop = TRAIN4_LOOP_HEAD.replace("    _finished = HfApi().file_exists(HF_REPO_ID, f\"runs/{_plan.run_id(EPOCH)}/latest.json\") and RUN_MODE != \"smoke\"\n", "")
+    boot = bootstrap(["stage3_build.py"]).replace(
+        'EPOCH = 2  # 2 = from UrduTTS epoch 1; 3, 4, ... = from the finished previous stage-2 epoch.',
+        'EPOCHS = [8, 9, 10]  # Stage 4: each epoch starts from the previous one; epoch 8 from the finished epoch-7 adapter.\n'
+        'RUN_MODE = "smoke_then_full"  # "smoke_then_full" (default), "smoke" or "full" (needs an existing smoke receipt)')
+    cells = [md(TRAIN4_INTRO), code(boot), md("Cell 2: install and preflight"), code(text(4)),
+             md("Cell 3: stage-4 epochs (smoke run, full epoch, cleanup)"), code(loop + body),
+             md("Cell 4: status"), code(text(11))]
+    return cells
+
+
 def build_data():
     boot = bootstrap(["stage3_build.py", "build_stage2.py", "stage2_labels.py"])
     boot = replace_once(boot, "EPOCH = 2  # 2 = from UrduTTS epoch 1; 3, 4, ... = from the finished previous stage-2 epoch.",
@@ -245,3 +301,4 @@ def write(name, cells):
 if __name__ == "__main__":
     write("kaggle_stage3_data.ipynb", build_data())
     write("kaggle_stage3_train.ipynb", build_train())
+    write("kaggle_stage4_train.ipynb", build_train4())

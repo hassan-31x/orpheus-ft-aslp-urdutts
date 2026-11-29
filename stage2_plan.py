@@ -14,7 +14,7 @@ from pathlib import Path
 BASE_SEED = 3407
 # Warm-restart cosine per epoch; later epochs step the peak LR down to consolidate rather than overwrite.
 # Epoch 3 dropped from the planned 7e-5 to 5e-5: epoch 2 at 1e-4 pulled the voice away from clean reading.
-LEARNING_RATES = {2: 1e-4, 3: 5e-5, 4: 3e-5, 5: 2e-5, 6: 4e-5, 7: 2e-5, 8: 1e-5}
+LEARNING_RATES = {2: 1e-4, 3: 5e-5, 4: 3e-5, 5: 2e-5, 6: 4e-5, 7: 2e-5, 8: 4e-5, 9: 3e-5, 10: 2e-5}
 FIRST_EPOCH = 2
 # Every checkpoint is ~2.4 GiB on the Hub (private storage is capped), so from epoch 4 save every 500 steps.
 SAVE_STEPS_FROM_EPOCH4 = 500
@@ -28,6 +28,14 @@ SAVE_STEPS_FROM_EPOCH4 = 500
 # speaker; epochs 7/8 step down again. The hard words are NOT re-mined: the epoch-5 weights stay pinned so
 # words the model already says correctly keep being trained. The dataset revision is read at run time from the
 # pointer stage3_build.py publishes, so no code change (and no new smoke receipt) sits between the data build and training.
+# Stage 4 (epochs 8-10) teaches Urdu emotion tags on the emotion-majority dataset (stage4_rebalance.py, v7 labels).
+# Each epoch restarts the warm cosine at a step lower than the last (4e-5, 3e-5, 2e-5): the data is new (UrduSER actors,
+# emotion words in the voice tag) but small (7.3 h), so several passes are cheaper than one long one. ASLP coarse tokens
+# are NOT down-weighted here (aslp_coarse=1): that weighting was meant to keep noisy conversational transcripts from
+# steering pronunciation, but ASLP is now a main source of emotional delivery and coarse tokens carry prosody.
+STAGE4_FROM_EPOCH = 8
+STAGE4_POINTER = dict(repo_id="hassan-31x/orpheus-urdu-stage2-checkpoints", path="datasets/stage4-v7.json")
+STAGE4_EVAL_STEPS = 100
 LOSS_WEIGHTING_FROM_EPOCH = 5
 DATA_V4_FROM_EPOCH = 6
 DATA_V4_POINTER = dict(repo_id="hassan-31x/orpheus-urdu-stage2-checkpoints", path="datasets/stage3-v4.json")
@@ -50,10 +58,12 @@ def run_id(epoch, lr=None):
     return f"stage2-r32-lr{lr_tag(lr)}-seed{BASE_SEED + epoch - FIRST_EPOCH}-epoch{epoch}"
 
 
-def load_data_pointer(token=None):
-    """The dataset revision stage3_build.py published (needs HF_TOKEN read access to the checkpoint repo)."""
+def load_data_pointer(token=None, epoch=None):
+    """The dataset revision published for this epoch: stage 3 (v4) for epochs 6-7, stage 4 (emotion v7) from epoch 8.
+    Needs HF_TOKEN read access to the checkpoint repo."""
     from huggingface_hub import hf_hub_download
-    path = hf_hub_download(DATA_V4_POINTER["repo_id"], DATA_V4_POINTER["path"], token=token)
+    spec = STAGE4_POINTER if epoch is not None and epoch >= STAGE4_FROM_EPOCH else DATA_V4_POINTER
+    path = hf_hub_download(spec["repo_id"], spec["path"], token=token)
     return json.loads(Path(path).read_text())
 
 
@@ -90,6 +100,9 @@ def epoch_config(epoch, base, learning_rate=None, data_pointer=None):
                        stage2_labels=data_pointer["stage2_labels"], eval_steps=V4_EVAL_STEPS,
                        minimum_train_hours=min(cfg["minimum_train_hours"], int(data_pointer["train_hours"] * 0.9)))
             cfg["loss_weighting"] = dict(cfg["loss_weighting"], oversample=1)
+        if epoch >= STAGE4_FROM_EPOCH:
+            cfg["eval_steps"] = STAGE4_EVAL_STEPS
+            cfg["loss_weighting"] = dict(cfg["loss_weighting"], aslp_coarse=1.0)
     return cfg
 
 
