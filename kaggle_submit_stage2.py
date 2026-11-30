@@ -14,6 +14,7 @@ for the notebook it runs (Kaggle only allows granting that in the web UI for a N
 existing notebook slug that already has the secret, via --kernel, avoids it).
 """
 import argparse
+import shlex
 import json
 import subprocess
 import tempfile
@@ -25,6 +26,7 @@ def main():
     p.add_argument("action", choices=["smoke", "full", "eval", "listen", "listen_emotion", "candidates", "mine"])
     p.add_argument("--adapter", action="append", default=[], help="eval/listen: label=repo:run_id:checkpoint (repeatable)")
     p.add_argument("--setting", action="append", default=[], help="candidates: adapter_label:cfg_scale:temperature (repeatable)")
+    p.add_argument("--cand-args", default="", help="candidates: extra candidates.py arguments as one quoted string")
     p.add_argument("--eval-name", help="eval: results folder under evaluations/")
     p.add_argument("--mine-name", help="mine: state/results folder under mining/")
     p.add_argument("--epoch", type=int, default=2)
@@ -61,6 +63,7 @@ def main():
             if not args.setting:
                 raise SystemExit("candidates needs at least one --setting")
             replacements["SETTINGS = "] = f"SETTINGS = {json.dumps(args.setting)}"
+            replacements["CANDIDATE_ARGS = "] = f"CANDIDATE_ARGS = {json.dumps(shlex.split(args.cand_args))}"
         if args.action == "eval":
             replacements["EVAL_NAME = "] = f"EVAL_NAME = {json.dumps(args.eval_name)}"
     for cell in notebook["cells"]:

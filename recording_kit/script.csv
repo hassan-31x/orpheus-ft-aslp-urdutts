@@ -1,0 +1,259 @@
+﻿seq,id,block,emotion,split,optional,text
+1,A01_neutral,A,neutral,train,False,آج شام کو میں تمہارے گھر آؤں گا۔
+2,A02_neutral,A,neutral,train,False,تم نے یہ بات مجھے پہلے کیوں نہیں بتائی؟
+3,A03_neutral,A,neutral,train,False,کھانا میز پر رکھا ہوا ہے۔
+4,A04_neutral,A,neutral,train,False,کل رات بہت دیر تک بارش ہوتی رہی۔
+5,A05_neutral,A,neutral,train,False,یہ خط میں نے آج صبح ڈاک میں ڈالا ہے۔
+6,A06_neutral,A,neutral,train,False,وہ اپنے کمرے میں اکیلا بیٹھا ہوا تھا۔
+7,A07_neutral,A,neutral,train,False,ہم سب کل صبح دس بجے یہاں جمع ہوں گے۔
+8,A08_neutral,A,neutral,train,False,اس نے چابی میز پر رکھی اور باہر چلا گیا۔
+9,A09_neutral,A,neutral,train,False,مجھے اس بارے میں کچھ نہیں معلوم۔
+10,A10_neutral,A,neutral,train,False,آج کا اخبار ابھی تک نہیں آیا۔
+11,A11_neutral,A,neutral,train,False,تمہاری گاڑی گلی کے کونے پر کھڑی ہے۔
+12,A12_neutral,A,neutral,train,False,امی نے کہا ہے کہ ابھی گھر واپس آ جاؤ۔
+13,A13_neutral,A,neutral,train,False,دکان بند ہونے سے پہلے دودھ لے آنا۔
+14,A14_neutral,A,neutral,train,False,اس کا فون صبح سے مسلسل بج رہا ہے۔
+15,A15_neutral,A,neutral,train,False,میں نے ساری رات یہی سوچا ہے۔
+16,A16_neutral,A,neutral,train,False,بچے کھیلتے کھیلتے اچانک خاموش ہو گئے۔
+17,A17_neutral,A,neutral,train,False,اب فیصلہ تمہیں خود کرنا ہوگا۔
+18,A18_neutral,A,neutral,train,False,اس نے دروازے پر دستک دی اور انتظار کیا۔
+19,A19_neutral,A,neutral,train,False,ہمارا نتیجہ آج دوپہر کو آنے والا ہے۔
+20,A20_neutral,A,neutral,train,False,یہ بات ہم دونوں کے درمیان ہی رہنی چاہیے۔
+21,T01_neutral,T,neutral,test,False,میں کل صبح دفتر جاؤں گا اور شام کو واپس آؤں گا۔
+22,T02_neutral,T,neutral,test,False,دروازہ کھلا ہوا تھا اور کمرے میں کوئی نہیں تھا۔
+23,T03_neutral,T,neutral,test,False,آج بازار میں کافی رش تھا اور دکانیں دیر تک کھلی رہیں۔
+24,T04_neutral,T,neutral,test,False,فون کی گھنٹی بجی اور اس نے خاموشی سے اٹھا لیا۔
+25,T05_neutral,T,neutral,test,False,وہ ہمیشہ کی طرح وقت پر اسٹیشن پہنچ گیا۔
+26,B01_neutral,B,neutral,train,False,آج موسم صاف ہے اور ہوا میں ہلکی ٹھنڈک ہے۔
+27,B02_neutral,B,neutral,train,False,دفتر کا وقت صبح نو بجے سے شام پانچ بجے تک ہے۔
+28,B03_neutral,B,neutral,train,False,یہ راستہ سیدھا بازار کی طرف جاتا ہے۔
+29,B04_neutral,B,neutral,train,False,میں نے کل رات کھانے میں دال اور چاول کھائے۔
+30,B05_neutral,B,neutral,train,False,ٹرین دوپہر دو بجے لاہور پہنچے گی۔
+31,B06_neutral,B,neutral,train,False,کتاب کی قیمت چار سو روپے ہے۔
+32,A01_happy,A,happy,train,False,آج شام کو میں تمہارے گھر آؤں گا۔
+33,A02_happy,A,happy,train,False,تم نے یہ بات مجھے پہلے کیوں نہیں بتائی؟
+34,A03_happy,A,happy,train,False,کھانا میز پر رکھا ہوا ہے۔
+35,A04_happy,A,happy,train,False,کل رات بہت دیر تک بارش ہوتی رہی۔
+36,A05_happy,A,happy,train,False,یہ خط میں نے آج صبح ڈاک میں ڈالا ہے۔
+37,A06_happy,A,happy,train,False,وہ اپنے کمرے میں اکیلا بیٹھا ہوا تھا۔
+38,A07_happy,A,happy,train,False,ہم سب کل صبح دس بجے یہاں جمع ہوں گے۔
+39,A08_happy,A,happy,train,False,اس نے چابی میز پر رکھی اور باہر چلا گیا۔
+40,A09_happy,A,happy,train,False,مجھے اس بارے میں کچھ نہیں معلوم۔
+41,A10_happy,A,happy,train,False,آج کا اخبار ابھی تک نہیں آیا۔
+42,A11_happy,A,happy,train,False,تمہاری گاڑی گلی کے کونے پر کھڑی ہے۔
+43,A12_happy,A,happy,train,False,امی نے کہا ہے کہ ابھی گھر واپس آ جاؤ۔
+44,A13_happy,A,happy,train,False,دکان بند ہونے سے پہلے دودھ لے آنا۔
+45,A14_happy,A,happy,train,False,اس کا فون صبح سے مسلسل بج رہا ہے۔
+46,A15_happy,A,happy,train,False,میں نے ساری رات یہی سوچا ہے۔
+47,A16_happy,A,happy,train,False,بچے کھیلتے کھیلتے اچانک خاموش ہو گئے۔
+48,A17_happy,A,happy,train,False,اب فیصلہ تمہیں خود کرنا ہوگا۔
+49,A18_happy,A,happy,train,False,اس نے دروازے پر دستک دی اور انتظار کیا۔
+50,A19_happy,A,happy,train,False,ہمارا نتیجہ آج دوپہر کو آنے والا ہے۔
+51,A20_happy,A,happy,train,False,یہ بات ہم دونوں کے درمیان ہی رہنی چاہیے۔
+52,T01_happy,T,happy,test,False,میں کل صبح دفتر جاؤں گا اور شام کو واپس آؤں گا۔
+53,T02_happy,T,happy,test,False,دروازہ کھلا ہوا تھا اور کمرے میں کوئی نہیں تھا۔
+54,T03_happy,T,happy,test,False,آج بازار میں کافی رش تھا اور دکانیں دیر تک کھلی رہیں۔
+55,T04_happy,T,happy,test,False,فون کی گھنٹی بجی اور اس نے خاموشی سے اٹھا لیا۔
+56,T05_happy,T,happy,test,False,وہ ہمیشہ کی طرح وقت پر اسٹیشن پہنچ گیا۔
+57,B01_happy,B,happy,train,False,مبارک ہو! آج میرا رشتہ پکا ہو گیا ہے!
+58,B02_happy,B,happy,train,False,واہ، کیا شاندار دعوت تھی، مزہ آ گیا!
+59,B03_happy,B,happy,train,False,ہم جیت گئے، ہم جیت گئے!
+60,B04_happy,B,happy,train,False,آخرکار مجھے وہ نوکری مل ہی گئی جس کا میں انتظار کر رہا تھا!
+61,B05_happy,B,happy,train,False,آج تو عید جیسا مزہ آ رہا ہے!
+62,B06_happy,B,happy,train,False,تمہیں دیکھ کر دل خوش ہو گیا، بہت دنوں بعد آئے ہو!
+63,LE_happy,L,happy,train,False,اتنے برسوں کی محنت کے بعد آج جب نتیجہ آیا تو سب کی آنکھوں میں خوشی کے آنسو تھے، اور گھر میں مٹھائی بٹ رہی تھی!
+64,A01_sad,A,sad,train,False,آج شام کو میں تمہارے گھر آؤں گا۔
+65,A02_sad,A,sad,train,False,تم نے یہ بات مجھے پہلے کیوں نہیں بتائی؟
+66,A03_sad,A,sad,train,False,کھانا میز پر رکھا ہوا ہے۔
+67,A04_sad,A,sad,train,False,کل رات بہت دیر تک بارش ہوتی رہی۔
+68,A05_sad,A,sad,train,False,یہ خط میں نے آج صبح ڈاک میں ڈالا ہے۔
+69,A06_sad,A,sad,train,False,وہ اپنے کمرے میں اکیلا بیٹھا ہوا تھا۔
+70,A07_sad,A,sad,train,False,ہم سب کل صبح دس بجے یہاں جمع ہوں گے۔
+71,A08_sad,A,sad,train,False,اس نے چابی میز پر رکھی اور باہر چلا گیا۔
+72,A09_sad,A,sad,train,False,مجھے اس بارے میں کچھ نہیں معلوم۔
+73,A10_sad,A,sad,train,False,آج کا اخبار ابھی تک نہیں آیا۔
+74,A11_sad,A,sad,train,False,تمہاری گاڑی گلی کے کونے پر کھڑی ہے۔
+75,A12_sad,A,sad,train,False,امی نے کہا ہے کہ ابھی گھر واپس آ جاؤ۔
+76,A13_sad,A,sad,train,False,دکان بند ہونے سے پہلے دودھ لے آنا۔
+77,A14_sad,A,sad,train,False,اس کا فون صبح سے مسلسل بج رہا ہے۔
+78,A15_sad,A,sad,train,False,میں نے ساری رات یہی سوچا ہے۔
+79,A16_sad,A,sad,train,False,بچے کھیلتے کھیلتے اچانک خاموش ہو گئے۔
+80,A17_sad,A,sad,train,False,اب فیصلہ تمہیں خود کرنا ہوگا۔
+81,A18_sad,A,sad,train,False,اس نے دروازے پر دستک دی اور انتظار کیا۔
+82,A19_sad,A,sad,train,False,ہمارا نتیجہ آج دوپہر کو آنے والا ہے۔
+83,A20_sad,A,sad,train,False,یہ بات ہم دونوں کے درمیان ہی رہنی چاہیے۔
+84,T01_sad,T,sad,test,False,میں کل صبح دفتر جاؤں گا اور شام کو واپس آؤں گا۔
+85,T02_sad,T,sad,test,False,دروازہ کھلا ہوا تھا اور کمرے میں کوئی نہیں تھا۔
+86,T03_sad,T,sad,test,False,آج بازار میں کافی رش تھا اور دکانیں دیر تک کھلی رہیں۔
+87,T04_sad,T,sad,test,False,فون کی گھنٹی بجی اور اس نے خاموشی سے اٹھا لیا۔
+88,T05_sad,T,sad,test,False,وہ ہمیشہ کی طرح وقت پر اسٹیشن پہنچ گیا۔
+89,B01_sad,B,sad,train,False,امی کے جانے کے بعد یہ گھر کبھی گھر نہیں لگا۔
+90,B02_sad,B,sad,train,False,مجھے بہت افسوس ہے، اب کچھ بھی پہلے جیسا نہیں رہا۔
+91,B03_sad,B,sad,train,False,کاش میں اس دن اس کے پاس رک جاتا۔
+92,B04_sad,B,sad,train,False,اب تو کسی سے بات کرنے کو بھی دل نہیں چاہتا۔
+93,B05_sad,B,sad,train,False,وہ چلا گیا اور میں خالی ہاتھ رہ گیا۔
+94,B06_sad,B,sad,train,False,ہر طرف خاموشی ہے اور میرا دل بہت بھاری ہے۔
+95,LE_sad,L,sad,train,False,وہ پرانا گھر، وہ صحن، وہ نیم کا درخت، سب کچھ ویسا ہی ہے، بس وہ آواز اب کبھی سنائی نہیں دے گی۔
+96,A01_angry,A,angry,train,False,آج شام کو میں تمہارے گھر آؤں گا۔
+97,A02_angry,A,angry,train,False,تم نے یہ بات مجھے پہلے کیوں نہیں بتائی؟
+98,A03_angry,A,angry,train,False,کھانا میز پر رکھا ہوا ہے۔
+99,A04_angry,A,angry,train,False,کل رات بہت دیر تک بارش ہوتی رہی۔
+100,A05_angry,A,angry,train,False,یہ خط میں نے آج صبح ڈاک میں ڈالا ہے۔
+101,A06_angry,A,angry,train,False,وہ اپنے کمرے میں اکیلا بیٹھا ہوا تھا۔
+102,A07_angry,A,angry,train,False,ہم سب کل صبح دس بجے یہاں جمع ہوں گے۔
+103,A08_angry,A,angry,train,False,اس نے چابی میز پر رکھی اور باہر چلا گیا۔
+104,A09_angry,A,angry,train,False,مجھے اس بارے میں کچھ نہیں معلوم۔
+105,A10_angry,A,angry,train,False,آج کا اخبار ابھی تک نہیں آیا۔
+106,A11_angry,A,angry,train,False,تمہاری گاڑی گلی کے کونے پر کھڑی ہے۔
+107,A12_angry,A,angry,train,False,امی نے کہا ہے کہ ابھی گھر واپس آ جاؤ۔
+108,A13_angry,A,angry,train,False,دکان بند ہونے سے پہلے دودھ لے آنا۔
+109,A14_angry,A,angry,train,False,اس کا فون صبح سے مسلسل بج رہا ہے۔
+110,A15_angry,A,angry,train,False,میں نے ساری رات یہی سوچا ہے۔
+111,A16_angry,A,angry,train,False,بچے کھیلتے کھیلتے اچانک خاموش ہو گئے۔
+112,A17_angry,A,angry,train,False,اب فیصلہ تمہیں خود کرنا ہوگا۔
+113,A18_angry,A,angry,train,False,اس نے دروازے پر دستک دی اور انتظار کیا۔
+114,A19_angry,A,angry,train,False,ہمارا نتیجہ آج دوپہر کو آنے والا ہے۔
+115,A20_angry,A,angry,train,False,یہ بات ہم دونوں کے درمیان ہی رہنی چاہیے۔
+116,T01_angry,T,angry,test,False,میں کل صبح دفتر جاؤں گا اور شام کو واپس آؤں گا۔
+117,T02_angry,T,angry,test,False,دروازہ کھلا ہوا تھا اور کمرے میں کوئی نہیں تھا۔
+118,T03_angry,T,angry,test,False,آج بازار میں کافی رش تھا اور دکانیں دیر تک کھلی رہیں۔
+119,T04_angry,T,angry,test,False,فون کی گھنٹی بجی اور اس نے خاموشی سے اٹھا لیا۔
+120,T05_angry,T,angry,test,False,وہ ہمیشہ کی طرح وقت پر اسٹیشن پہنچ گیا۔
+121,B01_angry,B,angry,train,False,بس بہت ہو گیا، اب ایک لفظ بھی مت بولنا!
+122,B02_angry,B,angry,train,False,تم نے میرے بھروسے کا یہ صلہ دیا ہے؟
+123,B03_angry,B,angry,train,False,نکل جاؤ میرے گھر سے، ابھی اسی وقت!
+124,B04_angry,B,angry,train,False,مجھے تم سے ایسی بدتمیزی کی امید نہیں تھی!
+125,B05_angry,B,angry,train,False,کتنی بار کہا ہے کہ میری چیزوں کو ہاتھ مت لگایا کرو!
+126,B06_angry,B,angry,train,False,تم ہمیشہ یہی کرتے ہو اور پھر معافی مانگ لیتے ہو!
+127,LE_angry,L,angry,train,False,میں نے تمہیں ہزار بار سمجھایا تھا کہ یہ راستہ ٹھیک نہیں، مگر تم نے میری ایک نہ سنی، اور اب سارا الزام مجھ پر ڈال رہے ہو!
+128,A01_fearful,A,fearful,train,False,آج شام کو میں تمہارے گھر آؤں گا۔
+129,A02_fearful,A,fearful,train,False,تم نے یہ بات مجھے پہلے کیوں نہیں بتائی؟
+130,A03_fearful,A,fearful,train,False,کھانا میز پر رکھا ہوا ہے۔
+131,A04_fearful,A,fearful,train,False,کل رات بہت دیر تک بارش ہوتی رہی۔
+132,A05_fearful,A,fearful,train,False,یہ خط میں نے آج صبح ڈاک میں ڈالا ہے۔
+133,A06_fearful,A,fearful,train,False,وہ اپنے کمرے میں اکیلا بیٹھا ہوا تھا۔
+134,A07_fearful,A,fearful,train,False,ہم سب کل صبح دس بجے یہاں جمع ہوں گے۔
+135,A08_fearful,A,fearful,train,False,اس نے چابی میز پر رکھی اور باہر چلا گیا۔
+136,A09_fearful,A,fearful,train,False,مجھے اس بارے میں کچھ نہیں معلوم۔
+137,A10_fearful,A,fearful,train,False,آج کا اخبار ابھی تک نہیں آیا۔
+138,A11_fearful,A,fearful,train,False,تمہاری گاڑی گلی کے کونے پر کھڑی ہے۔
+139,A12_fearful,A,fearful,train,False,امی نے کہا ہے کہ ابھی گھر واپس آ جاؤ۔
+140,A13_fearful,A,fearful,train,False,دکان بند ہونے سے پہلے دودھ لے آنا۔
+141,A14_fearful,A,fearful,train,False,اس کا فون صبح سے مسلسل بج رہا ہے۔
+142,A15_fearful,A,fearful,train,False,میں نے ساری رات یہی سوچا ہے۔
+143,A16_fearful,A,fearful,train,False,بچے کھیلتے کھیلتے اچانک خاموش ہو گئے۔
+144,A17_fearful,A,fearful,train,False,اب فیصلہ تمہیں خود کرنا ہوگا۔
+145,A18_fearful,A,fearful,train,False,اس نے دروازے پر دستک دی اور انتظار کیا۔
+146,A19_fearful,A,fearful,train,False,ہمارا نتیجہ آج دوپہر کو آنے والا ہے۔
+147,A20_fearful,A,fearful,train,False,یہ بات ہم دونوں کے درمیان ہی رہنی چاہیے۔
+148,T01_fearful,T,fearful,test,False,میں کل صبح دفتر جاؤں گا اور شام کو واپس آؤں گا۔
+149,T02_fearful,T,fearful,test,False,دروازہ کھلا ہوا تھا اور کمرے میں کوئی نہیں تھا۔
+150,T03_fearful,T,fearful,test,False,آج بازار میں کافی رش تھا اور دکانیں دیر تک کھلی رہیں۔
+151,T04_fearful,T,fearful,test,False,فون کی گھنٹی بجی اور اس نے خاموشی سے اٹھا لیا۔
+152,T05_fearful,T,fearful,test,False,وہ ہمیشہ کی طرح وقت پر اسٹیشن پہنچ گیا۔
+153,B01_fearful,B,fearful,train,False,وہ دیکھو، کوئی ہمارے پیچھے آ رہا ہے!
+154,B02_fearful,B,fearful,train,False,مجھے ڈر لگ رہا ہے، یہاں کوئی ہے!
+155,B03_fearful,B,fearful,train,False,اگر انہیں پتا چل گیا تو ہم دونوں مارے جائیں گے!
+156,B04_fearful,B,fearful,train,False,خدا کے لیے دروازہ بند کر دو، وہ آ گیا ہے!
+157,B05_fearful,B,fearful,train,False,اندھیرے میں مجھے کسی کے قدموں کی آواز آ رہی ہے۔
+158,B06_fearful,B,fearful,train,False,میرے ہاتھ کانپ رہے ہیں، پتا نہیں اب کیا ہوگا۔
+159,LE_fearful,L,fearful,train,False,رات کو اچانک بجلی چلی گئی، اور پھر کسی نے دھیرے سے دروازہ کھولا، میرا دل زور زور سے دھڑکنے لگا۔
+160,A01_surprised,A,surprised,train,False,آج شام کو میں تمہارے گھر آؤں گا۔
+161,A02_surprised,A,surprised,train,False,تم نے یہ بات مجھے پہلے کیوں نہیں بتائی؟
+162,A03_surprised,A,surprised,train,False,کھانا میز پر رکھا ہوا ہے۔
+163,A04_surprised,A,surprised,train,False,کل رات بہت دیر تک بارش ہوتی رہی۔
+164,A05_surprised,A,surprised,train,False,یہ خط میں نے آج صبح ڈاک میں ڈالا ہے۔
+165,A06_surprised,A,surprised,train,False,وہ اپنے کمرے میں اکیلا بیٹھا ہوا تھا۔
+166,A07_surprised,A,surprised,train,False,ہم سب کل صبح دس بجے یہاں جمع ہوں گے۔
+167,A08_surprised,A,surprised,train,False,اس نے چابی میز پر رکھی اور باہر چلا گیا۔
+168,A09_surprised,A,surprised,train,False,مجھے اس بارے میں کچھ نہیں معلوم۔
+169,A10_surprised,A,surprised,train,False,آج کا اخبار ابھی تک نہیں آیا۔
+170,A11_surprised,A,surprised,train,False,تمہاری گاڑی گلی کے کونے پر کھڑی ہے۔
+171,A12_surprised,A,surprised,train,False,امی نے کہا ہے کہ ابھی گھر واپس آ جاؤ۔
+172,A13_surprised,A,surprised,train,False,دکان بند ہونے سے پہلے دودھ لے آنا۔
+173,A14_surprised,A,surprised,train,False,اس کا فون صبح سے مسلسل بج رہا ہے۔
+174,A15_surprised,A,surprised,train,False,میں نے ساری رات یہی سوچا ہے۔
+175,A16_surprised,A,surprised,train,False,بچے کھیلتے کھیلتے اچانک خاموش ہو گئے۔
+176,A17_surprised,A,surprised,train,False,اب فیصلہ تمہیں خود کرنا ہوگا۔
+177,A18_surprised,A,surprised,train,False,اس نے دروازے پر دستک دی اور انتظار کیا۔
+178,A19_surprised,A,surprised,train,False,ہمارا نتیجہ آج دوپہر کو آنے والا ہے۔
+179,A20_surprised,A,surprised,train,False,یہ بات ہم دونوں کے درمیان ہی رہنی چاہیے۔
+180,T01_surprised,T,surprised,test,False,میں کل صبح دفتر جاؤں گا اور شام کو واپس آؤں گا۔
+181,T02_surprised,T,surprised,test,False,دروازہ کھلا ہوا تھا اور کمرے میں کوئی نہیں تھا۔
+182,T03_surprised,T,surprised,test,False,آج بازار میں کافی رش تھا اور دکانیں دیر تک کھلی رہیں۔
+183,T04_surprised,T,surprised,test,False,فون کی گھنٹی بجی اور اس نے خاموشی سے اٹھا لیا۔
+184,T05_surprised,T,surprised,test,False,وہ ہمیشہ کی طرح وقت پر اسٹیشن پہنچ گیا۔
+185,B01_surprised,B,surprised,train,False,اچھا! تم یہاں کب آئے، مجھے تو خبر ہی نہیں تھی!
+186,B02_surprised,B,surprised,train,False,ارے واہ، یہ سب تم نے خود بنایا ہے؟
+187,B03_surprised,B,surprised,train,False,کیا؟ یہ کیسے ہو سکتا ہے؟
+188,B04_surprised,B,surprised,train,False,میں تو یقین ہی نہیں کر سکتا، وہ واپس آ گیا!
+189,B05_surprised,B,surprised,train,False,ارے، یہ تو بالکل غیر متوقع تھا!
+190,B06_surprised,B,surprised,train,False,سچ میں؟ تم نے مجھے پہلے کیوں نہیں بتایا؟
+191,H01_neutral,H,neutral,train,False,مجھے آپ کی خدمت میں حاضر ہو کر بڑی خوشی ہوئی۔
+192,H02_neutral,H,neutral,train,False,اللہ کی رحمت سے کوئی مایوس نہیں ہوتا۔
+193,H03_neutral,H,neutral,train,False,دادا جان ہمیں ہر رات ایک نئی حکایت سناتے تھے۔
+194,H04_neutral,H,neutral,train,False,کھیت کی خاک میں ہمارے بزرگوں کی محنت شامل ہے۔
+195,H05_neutral,H,neutral,train,False,اس کے قلب میں سب کے لئے نرمی اور محبت تھی۔
+196,H06_neutral,H,neutral,train,False,بیماری کے بعد وہ بہت ضعیف اور کمزور ہو گیا ہے۔
+197,H07_neutral,H,neutral,train,False,مجلس میں سب لوگ نہایت ادب سے بیٹھے ہوئے تھے۔
+198,H08_neutral,H,neutral,train,False,لائبریری میں تاریخ اور ادب کی کئی قدیم کتب موجود ہیں۔
+199,H09_neutral,H,neutral,train,False,اخوت اور بھائی چارے کے بغیر کوئی معاشرہ ترقی نہیں کرتا۔
+200,H10_neutral,H,neutral,train,False,سب نے اس منصوبے کی موافقت کی اور کام شروع ہو گیا۔
+201,H11_neutral,H,neutral,train,False,اس مسئلے کے کئی اسباب ہیں اور ہر سبب کی الگ تعریف ہے۔
+202,H12_neutral,H,neutral,train,False,اس لفظ کے معنی سمجھنے کے لیے لغت دیکھنی پڑتی ہے۔
+203,H13_neutral,H,neutral,train,False,وہ محض ایک معمولی بات تھی، مگر اس نے سب کچھ بدل دیا۔
+204,H14_neutral,H,neutral,train,False,ملاقات کے دوران انہوں نے اپنی کیفیت بیان کی۔
+205,H15_neutral,H,neutral,train,False,مجھے آپ سے اتنی عنایت کی توقع نہیں تھی۔
+206,H16_neutral,H,neutral,train,False,بعض لوگ خواہش تو بہت کرتے ہیں مگر محنت نہیں کرتے۔
+207,H17_neutral,H,neutral,train,False,سائنس دان نے پانی کے ہر قطرے کا باریک بینی سے مشاہدہ کیا۔
+208,H18_neutral,H,neutral,train,False,ڈاکٹر نے کہا کہ زخم گہرا نہیں ہے اور کوئی خطرہ نہیں۔
+209,H19_neutral,H,neutral,train,False,اگرچہ بازار میں رش تھا لیکن دکانیں کھلی رہیں۔
+210,H20_neutral,H,neutral,train,False,مجھے اس کام پر پورا بھروسہ ہے، تمہیں کوئی تکلیف نہیں ہوگی۔
+211,P01_neutral,P,neutral,train,False,ٹھنڈی ہوا میں پھول کھلتے ہیں اور بچے بھاگتے ہیں۔
+212,P02_neutral,P,neutral,train,False,گھر کے باہر بڑی گاڑی کھڑی ہے۔
+213,P03_neutral,P,neutral,train,False,قاضی صاحب نے غریبوں کو صدقہ اور خیرات دی۔
+214,P04_neutral,P,neutral,train,False,ضرورت کے وقت ظالم لوگ بھی خاموش ہو جاتے ہیں۔
+215,P05_neutral,P,neutral,train,False,موبائل فون اور ٹیکسی کے بغیر آج کل گزارہ مشکل ہے۔
+216,P06_neutral,P,neutral,train,False,ڈاکٹر نے مریض کو ہسپتال میں داخل کر لیا۔
+217,P07_neutral,P,neutral,train,False,اس نے آنکھیں بند کیں اور گہری سانس لی۔
+218,P08_neutral,P,neutral,train,False,وہاں دو سو پچاس روپے کے تین ٹکٹ لینے ہیں۔
+219,P09_neutral,P,neutral,train,False,کیا تم نے وہ کتاب پڑھی ہے جو میں نے تمہیں دی تھی؟
+220,P10_neutral,P,neutral,train,False,چائے ٹھنڈی ہو گئی، گرم کر دوں یا نئی بنا دوں؟
+221,L01_neutral,L,neutral,train,False,صبح سویرے جب سورج ابھی پوری طرح نہیں نکلا تھا، ہم سب گھر سے نکلے اور پہاڑوں کی طرف روانہ ہو گئے۔
+222,L02_neutral,L,neutral,train,False,اگر تم وقت پر پہنچ جاتے تو شاید ہمیں یہ سب کچھ نہ دیکھنا پڑتا، لیکن اب پچھتانے سے کیا فائدہ۔
+223,L03_neutral,L,neutral,train,False,بازار میں سبزی، پھل، کپڑے اور برتن، ہر چیز مل رہی تھی، مگر قیمتیں آسمان سے باتیں کر رہی تھیں۔
+224,L04_neutral,L,neutral,train,False,استاد نے طلبہ کو سمجھایا کہ محنت، لگن اور صبر کے بغیر کوئی بھی منزل آسانی سے حاصل نہیں ہوتی۔
+225,L05_neutral,L,neutral,train,False,رات کے آخری پہر میں جب سارا شہر سو رہا تھا، وہ اکیلا کھڑکی کے پاس بیٹھ کر پرانی یادوں میں کھویا رہا۔
+226,L06_neutral,L,neutral,train,False,ہم نے طے کیا ہے کہ اگلے مہینے کی پہلی تاریخ کو سب مل کر گاؤں جائیں گے اور وہاں کچھ دن گزاریں گے۔
+227,L07_neutral,L,neutral,train,False,اس نے کہا کہ وہ کل شام تک کام مکمل کر دے گا، لیکن مجھے یقین نہیں کہ وہ اپنا وعدہ نبھا سکے گا۔
+228,L08_neutral,L,neutral,train,False,دریا کے کنارے ایک چھوٹا سا گاؤں تھا، جہاں لوگ صبح سے شام تک کھیتوں میں کام کرتے اور رات کو چوپال میں بیٹھتے۔
+229,L09_neutral,L,neutral,train,False,جب میں نے پہلی بار اس شہر کو دیکھا تو مجھے لگا کہ یہاں ہر گلی کی اپنی ایک کہانی ہے۔
+230,L10_neutral,L,neutral,train,False,بچوں نے جب نانی سے کہانی سنانے کی ضد کی تو انہوں نے مسکرا کر پرانی دعائیں پڑھیں اور کہانی شروع کی۔
+231,A01_excited,A,excited,train,True,آج شام کو میں تمہارے گھر آؤں گا۔
+232,A02_excited,A,excited,train,True,تم نے یہ بات مجھے پہلے کیوں نہیں بتائی؟
+233,A03_excited,A,excited,train,True,کھانا میز پر رکھا ہوا ہے۔
+234,A04_excited,A,excited,train,True,کل رات بہت دیر تک بارش ہوتی رہی۔
+235,A05_excited,A,excited,train,True,یہ خط میں نے آج صبح ڈاک میں ڈالا ہے۔
+236,A06_excited,A,excited,train,True,وہ اپنے کمرے میں اکیلا بیٹھا ہوا تھا۔
+237,A07_excited,A,excited,train,True,ہم سب کل صبح دس بجے یہاں جمع ہوں گے۔
+238,A08_excited,A,excited,train,True,اس نے چابی میز پر رکھی اور باہر چلا گیا۔
+239,A09_excited,A,excited,train,True,مجھے اس بارے میں کچھ نہیں معلوم۔
+240,A10_excited,A,excited,train,True,آج کا اخبار ابھی تک نہیں آیا۔
+241,B01_excited,B,excited,train,True,یہ ہوا نہ کام، آج تو ہم نے کمال کر دیا!
+242,B02_excited,B,excited,train,True,جلدی کرو، میچ شروع ہونے والا ہے!
+243,B03_excited,B,excited,train,True,یقین کرو، ہم فائنل میں پہنچ گئے ہیں!
+244,B04_excited,B,excited,train,True,چلو چلو، آج رات سب کچھ نیا ہونے والا ہے!
+245,A01_serious,A,serious,train,True,آج شام کو میں تمہارے گھر آؤں گا۔
+246,A02_serious,A,serious,train,True,تم نے یہ بات مجھے پہلے کیوں نہیں بتائی؟
+247,A03_serious,A,serious,train,True,کھانا میز پر رکھا ہوا ہے۔
+248,A04_serious,A,serious,train,True,کل رات بہت دیر تک بارش ہوتی رہی۔
+249,A05_serious,A,serious,train,True,یہ خط میں نے آج صبح ڈاک میں ڈالا ہے۔
+250,A06_serious,A,serious,train,True,وہ اپنے کمرے میں اکیلا بیٹھا ہوا تھا۔
+251,A07_serious,A,serious,train,True,ہم سب کل صبح دس بجے یہاں جمع ہوں گے۔
+252,A08_serious,A,serious,train,True,اس نے چابی میز پر رکھی اور باہر چلا گیا۔
+253,A09_serious,A,serious,train,True,مجھے اس بارے میں کچھ نہیں معلوم۔
+254,A10_serious,A,serious,train,True,آج کا اخبار ابھی تک نہیں آیا۔
+255,B01_serious,B,serious,train,True,یہ فیصلہ بہت سوچ سمجھ کر کیا گیا ہے۔
+256,B02_serious,B,serious,train,True,آج کی میٹنگ کا موضوع انتہائی اہم ہے، توجہ سے سنیں۔
+257,B03_serious,B,serious,train,True,قانون سب کے لیے برابر ہے اور اس پر عمل لازمی ہے۔
+258,B04_serious,B,serious,train,True,میں آپ کو آخری بار خبردار کر رہا ہوں۔
