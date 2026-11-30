@@ -21,10 +21,12 @@ from pathlib import Path
 from eval_pronunciation import fetch_adapter
 from orpheus_utils import atomic_json, read_json
 
-ASLP_EMOTIONS = ["neutral", "happy", "sad", "angry", "fearful", "excited"]
+ASLP_EMOTIONS = ["neutral", "happy", "sad", "angry", "fearful"]  # no "excited": no stage-4 data and no clips under that tag
 VOICES = [  # (speaker, gender, style, emotions to render)
     ("aslp_comedy_show_0031", "male", "conversational", ASLP_EMOTIONS),
     ("aslp_drama_0446", "female", "conversational", ASLP_EMOTIONS),
+    ("urduser_m01", "male", "acted", ASLP_EMOTIONS),  # UrduSER actors: the stage-4 emotion data (seen in training)
+    ("urduser_f01", "female", "acted", ASLP_EMOTIONS),
     ("urdutts_narrator", "unknown", "audiobook", ["neutral", "happy", "sad", "angry"]),
 ]
 
