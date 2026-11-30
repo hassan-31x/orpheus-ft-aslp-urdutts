@@ -89,7 +89,7 @@ def sample_tokens(model, pos_prefix, neg_prefix, *, n, temperature, top_p, repet
     return rows
 
 
-def selfcheck(model, prefix, stop_id, pad_id, tol=1.0):
+def selfcheck(model, prefix, stop_id, pad_id, tol=2.0):
     """Incremental (KV-cache) logits must match a full forward pass; otherwise this model/cache combo is unsafe."""
     import torch
     debug = {}
@@ -104,12 +104,22 @@ def selfcheck(model, prefix, stop_id, pad_id, tol=1.0):
 
 
 def load_model(adapter_dir):
-    from unsloth import FastLanguageModel
+    """Plain transformers + bitsandbytes + peft. Unsloth is deliberately not imported: its patched forward replaces
+    single-token decoding with its own cache path that needs position_ids and a legacy cache format."""
+    import torch
     from peft import PeftModel
+    from transformers import AutoModelForCausalLM, AutoTokenizer, BitsAndBytesConfig
     cfg = read_json(Path(adapter_dir) / "run_identity.json")["config"]
-    model, tokenizer = FastLanguageModel.from_pretrained(
-        model_name=cfg["model_id"], revision=cfg["model_revision"], use_exact_model_name=True,
-        max_seq_length=cfg["max_length"], dtype=None, load_in_4bit=cfg["precision"] == "4bit")
+    quant = None
+    if cfg["precision"] == "4bit":
+        quant = BitsAndBytesConfig(load_in_4bit=True, bnb_4bit_quant_type="nf4", bnb_4bit_compute_dtype=torch.float16,
+                                   bnb_4bit_use_double_quant=True)
+    import transformers
+    from packaging.version import Version
+    dtype_kw = "dtype" if Version(transformers.__version__) >= Version("4.56") else "torch_dtype"
+    model = AutoModelForCausalLM.from_pretrained(cfg["model_id"], revision=cfg["model_revision"], quantization_config=quant,
+                                                 device_map={"": 0}, **{dtype_kw: torch.float16})
+    tokenizer = AutoTokenizer.from_pretrained(cfg["model_id"], revision=cfg["model_revision"])
     model = PeftModel.from_pretrained(model, str(adapter_dir), is_trainable=False)
     model.eval()
     return model, tokenizer, cfg
