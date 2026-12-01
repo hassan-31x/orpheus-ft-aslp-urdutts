@@ -245,6 +245,22 @@ from huggingface_hub import HfApi
 sys.path.insert(0, str(REPO))
 import stage2_plan as _plan
 STAGES = [True, False] if RUN_MODE == "smoke_then_full" else [RUN_MODE == "smoke"]
+
+# Hub storage preflight: a smoke run + one epoch store ~9 GB of checkpoints. Fail here, before any GPU work, if the account
+# (100 GB private storage on a free plan) has no room; that cost a whole smoke run once.
+HUB_LIMIT_GB, HUB_NEEDED_GB = 100.0, 9.0 * len(EPOCHS) + 3.0
+def _hub_private_gb():
+    _api, _owner, _tot = HfApi(), HF_REPO_ID.split("/")[0], 0
+    for _m in _api.list_models(author=_owner):
+        _tot += sum(f.size for f in _api.list_lfs_files(_m.id))
+    for _d in _api.list_datasets(author=_owner):
+        _tot += sum(f.size for f in _api.list_lfs_files(_d.id, repo_type="dataset"))
+    return _tot / 1e9
+_used = _hub_private_gb()
+print(f"Hub storage: {_used:.1f} GB used of ~{HUB_LIMIT_GB:.0f} GB; this run needs ~{HUB_NEEDED_GB:.0f} GB")
+if _used + HUB_NEEDED_GB > HUB_LIMIT_GB:
+    raise RuntimeError(f"Not enough Hugging Face storage: {_used:.1f} GB used, ~{HUB_NEEDED_GB:.0f} GB needed. Free space first "
+                       "(delete smoke runs / intermediate checkpoints); nothing was trained.")
 for EPOCH in EPOCHS:
     POINTER = _plan.load_data_pointer(os.environ["HF_TOKEN"], EPOCH)
     print("Epoch", EPOCH, "dataset pointer:", POINTER)
