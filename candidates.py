@@ -133,6 +133,31 @@ def selfcheck(model, prefixes, stop_id, pad_id, tol=2.0):
     return worst, worst <= tol
 
 
+def resize_for_adapter(model, adapter_dir):
+    """Match any full vocabulary weights saved alongside the LoRA weights."""
+    from safetensors import safe_open
+
+    weights_path = Path(adapter_dir) / "adapter_model.safetensors"
+    vocab_sizes = set()
+    with safe_open(weights_path, framework="pt") as weights:
+        for key in weights.keys():
+            module_name, _, weight_name = key.rpartition(".")
+            module_name = module_name.removesuffix(".modules_to_save")
+            if weight_name == "weight" and module_name.endswith((".embed_tokens", ".lm_head")):
+                vocab_sizes.add(weights.get_slice(key).get_shape()[0])
+    if len(vocab_sizes) > 1:
+        raise ValueError(f"Conflicting vocabulary sizes in {weights_path}: {sorted(vocab_sizes)}")
+    if not vocab_sizes:
+        return
+
+    target_size = vocab_sizes.pop()
+    current_size = model.get_input_embeddings().weight.shape[0]
+    if current_size != target_size:
+        # Unsloth can pad the vocabulary during training. PEFT restores the saved weights after resizing.
+        model.resize_token_embeddings(target_size, mean_resizing=False)
+        print(f"Resized model vocabulary from {current_size} to {target_size} for {adapter_dir}", flush=True)
+
+
 def load_model(adapter_dir):
     """Plain transformers + bitsandbytes + peft. Unsloth is deliberately not imported: its patched forward replaces
     single-token decoding with its own cache path that needs position_ids and a legacy cache format."""
