@@ -1,5 +1,5 @@
 import { createHash } from "node:crypto";
-import { checkInvite, CODE_RE, fail, json } from "@/lib/auth";
+import { CODE_RE, fail, json } from "@/lib/auth";
 import { BY_ID } from "@/lib/script";
 import { copy, head, putObject } from "@/lib/s3";
 import { flagsFor, parseWav } from "@/lib/wav";
@@ -11,7 +11,6 @@ const MAX_BYTES = 3_500_000; // well under Vercel's 4.5 MB request limit (a 40 s
 // One take per request. The server re-computes SHA-256, validates the WAV, writes it with Content-MD5 (the store rejects a corrupted
 // body), checks the returned ETag, then writes a JSON sidecar. A take is only "saved" for the client after this returns ok.
 export async function POST(req: Request) {
-  const bad = checkInvite(req); if (bad) return bad;
   try {
     const speaker = (req.headers.get("x-speaker") || "").toLowerCase(), take = req.headers.get("x-take") || "", claimed = (req.headers.get("x-sha256") || "").toLowerCase();
     if (!CODE_RE.test(speaker)) return json({ ok: false, error: "bad speaker" }, 400);

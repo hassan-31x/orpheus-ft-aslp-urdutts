@@ -1,4 +1,4 @@
-import { checkInvite, CODE_RE, fail, json } from "@/lib/auth";
+import { CODE_RE, fail, json } from "@/lib/auth";
 import { getText, listAll, putObject } from "@/lib/s3";
 import { REQUIRED } from "@/lib/script";
 export const dynamic = "force-dynamic";
@@ -9,7 +9,6 @@ const q = (s: unknown) => `"${String(s ?? "").replace(/"/g, '""')}"`;
 // The client lists every take it believes is stored (id + ETag). The server compares that with what the bucket actually holds.
 // Only when nothing is missing or different does it write manifest.csv + final.json.
 export async function POST(req: Request) {
-  const bad = checkInvite(req); if (bad) return bad;
   try {
     const b = await req.json().catch(() => null);
     const code = String(b?.code || "").toLowerCase();

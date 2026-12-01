@@ -11,6 +11,7 @@ A guided, phone-friendly recorder for the emotional-speech script. Every take is
 4. At the end, **finalize** compares what the device believes is stored against what the bucket actually holds. Anything missing or
    different is re-uploaded automatically, then `manifest.csv` and `final.json` are written.
 5. The browser warns before closing with unsaved takes; a **backup zip** is always available; the speaker code resumes on another device.
+6. There is no login: anyone with the link can record. Only registered speakers can upload, and the server limits size and format, so the exposure is small. Share the link only with your team.
 
 ## Storage layout (any S3-compatible bucket)
 ```
@@ -36,7 +37,6 @@ Cloudflare dashboard -> R2 -> Create bucket `urdu-recordings` (keep it private) 
 | `S3_BUCKET` | `urdu-recordings` |
 | `S3_ACCESS_KEY_ID` / `S3_SECRET_ACCESS_KEY` | the token pair |
 | `S3_REGION` | `auto` (R2) |
-| `INVITE_CODE` | a code you share with contributors |
 | `ADMIN_PASSWORD` | password for `/admin` |
 
 **3. Check.** Open `https://<your-app>.vercel.app/api/health`: it must show `"ok": true`. Then do one test recording yourself and look at `/admin`.

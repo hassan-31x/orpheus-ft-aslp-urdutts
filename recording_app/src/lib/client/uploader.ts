@@ -2,7 +2,7 @@ import { to24k, wavBytes, sha256Hex } from "./audio";
 import { getTake, listTakes, putTake, Take } from "./idb";
 
 /** Background upload queue: every take stays in IndexedDB until the server confirms the exact bytes (sha256 echo + ETag). */
-export function createUploader(code: string, invite: string, onChange: () => void) {
+export function createUploader(code: string, onChange: () => void) {
   const busy = new Set<string>();
   const nextTry = new Map<string, number>();
   let closed = false;
@@ -15,7 +15,7 @@ export function createUploader(code: string, invite: string, onChange: () => voi
       const sha = await sha256Hex(wav);
       const res = await fetch("/api/upload", {
         method: "POST",
-        headers: { "x-invite": invite, "x-speaker": code, "x-take": t.id, "x-sha256": sha, "content-type": "application/octet-stream",
+        headers: { "x-speaker": code, "x-take": t.id, "x-sha256": sha, "content-type": "application/octet-stream",
           "x-meta": JSON.stringify({ rate: t.rate, peak: t.peak, clip: t.clip, at: t.at }) },
         body: wav as unknown as BodyInit,
       });

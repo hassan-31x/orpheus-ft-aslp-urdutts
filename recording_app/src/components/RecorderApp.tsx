@@ -14,7 +14,6 @@ const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
 
 export default function RecorderApp() {
   const [phase, setPhase] = useState<Phase>("boot");
-  const [invite, setInvite] = useState("");
   const [code, setCode] = useState("");
   const [speaker, setSpeaker] = useState<any>(null);
   const [takes, setTakes] = useState<Map<string, Take>>(new Map());
@@ -42,9 +41,9 @@ export default function RecorderApp() {
       setOnline(navigator.onLine);
       try {
         const s = JSON.parse(localStorage.getItem(LS) || "null");
-        if (s?.invite && s?.code) {
-          const r = await api(`/api/status?speaker=${s.code}`, s.invite);
-          if (r.ok) { setInvite(s.invite); await adopt(s.code, r.data); setMsg(`Welcome back ${r.data.speaker.name}. Your earlier recordings are safe.`); setPhase("mic"); return; }
+        if (s?.code) {
+          const r = await api(`/api/status?speaker=${s.code}`);
+          if (r.ok) { await adopt(s.code, r.data); setMsg(`Welcome back ${r.data.speaker.name}. Your earlier recordings are safe.`); setPhase("mic"); return; }
         }
       } catch { /* fall through to gate */ }
       setPhase("gate");
@@ -64,11 +63,11 @@ export default function RecorderApp() {
 
   /* ---- uploader lives as long as we have a speaker ---- */
   useEffect(() => {
-    if (!code || !invite) return;
-    const u = createUploader(code, invite, refresh);
+    if (!code) return;
+    const u = createUploader(code, refresh);
     uploader.current = u; void u.kick();
     return () => u.close();
-  }, [code, invite, refresh]);
+  }, [code, refresh]);
 
   const pending = [...takes.values()].filter((t) => t.state === "local").length;
   const rejected = [...takes.values()].filter((t) => t.state === "rejected");
@@ -82,34 +81,22 @@ export default function RecorderApp() {
   const savedCount = queue.filter((r) => isSaved(r.id)).length;
 
   /* ---- gate / setup ---- */
-  async function checkInvite(inv: string) {
-    const r = await api("/api/status?speaker=zzzz", inv); // 401 = wrong invite, 404 = invite fine (no such speaker)
-    if (r.status === 401) return "Wrong invite code";
-    if (r.status === 500) return r.data.error || "Server is not configured";
-    if (r.status === 0) return r.data.error;
-    return null;
-  }
-  async function gateNew(inv: string) {
-    setBusy(true); const e = await checkInvite(inv); setBusy(false);
-    if (e) return setMsg(e);
-    setInvite(inv.trim()); setMsg(""); setPhase("setup");
-  }
-  async function gateResume(inv: string, c: string) {
+  async function gateResume(c: string) {
     setBusy(true);
-    const r = await api(`/api/status?speaker=${c.trim().toLowerCase()}`, inv.trim());
+    const r = await api(`/api/status?speaker=${c.trim().toLowerCase()}`);
     setBusy(false);
-    if (!r.ok) return setMsg(r.status === 401 ? "Wrong invite code" : r.data.error || "Could not find that speaker code");
-    setInvite(inv.trim()); await adopt(c.trim().toLowerCase(), r.data);
-    localStorage.setItem(LS, JSON.stringify({ invite: inv.trim(), code: c.trim().toLowerCase() }));
+    if (!r.ok) return setMsg(r.data.error || "Could not find that speaker code");
+    await adopt(c.trim().toLowerCase(), r.data);
+    localStorage.setItem(LS, JSON.stringify({ code: c.trim().toLowerCase() }));
     setMsg(`Welcome back ${r.data.speaker.name}.`); setPhase("mic");
   }
   async function register(form: Record<string, unknown>) {
     setBusy(true);
-    const r = await api("/api/register", invite, { method: "POST", body: { ...form, consent: true } });
+    const r = await api("/api/register", { method: "POST", body: { ...form, consent: true } });
     setBusy(false);
     if (!r.ok) return setMsg(r.data.error || "Registration failed, try again");
     setCode(r.data.code); setSpeaker(r.data.speaker); setTakes(new Map()); setRemote(new Map());
-    localStorage.setItem(LS, JSON.stringify({ invite, code: r.data.code }));
+    localStorage.setItem(LS, JSON.stringify({ code: r.data.code }));
     setMsg(""); setPhase("mic");
   }
 
@@ -204,7 +191,7 @@ export default function RecorderApp() {
       const known = new Map<string, { id: string; etag: string }>();
       remote.forEach((v, id) => known.set(id, { id, etag: v.etag }));
       l.filter((x) => x.state === "saved").forEach((x) => known.set(x.id, { id: x.id, etag: x.etag! }));
-      const r = await api("/api/finalize", invite, { method: "POST", body: { code, takes: [...known.values()] } });
+      const r = await api("/api/finalize", { method: "POST", body: { code, takes: [...known.values()] } });
       if (r.ok) { setResult(r.data); setBusy(false); setMsg(""); await refresh(); return; }
       const bad: string[] = [...(r.data?.missing || []), ...(r.data?.mismatched || [])];
       if (bad.length) {
@@ -249,7 +236,7 @@ export default function RecorderApp() {
       <main>
         {msg && <p className="note" data-testid="msg">{msg}</p>}
         {phase === "boot" && <p>Loading…</p>}
-        {phase === "gate" && <Gate busy={busy} onNew={gateNew} onResume={gateResume} />}
+        {phase === "gate" && <Gate busy={busy} onNew={() => { setMsg(""); setPhase("setup"); }} onResume={gateResume} />}
         {phase === "setup" && <Setup busy={busy} onSubmit={register} />}
         {phase === "mic" && (
           <section className="card"><h2>Microphone check</h2>
@@ -299,16 +286,15 @@ export default function RecorderApp() {
   );
 }
 
-function Gate({ busy, onNew, onResume }: { busy: boolean; onNew: (inv: string) => void; onResume: (inv: string, c: string) => void }) {
-  const [inv, setInv] = useState(""), [c, setC] = useState("");
+function Gate({ busy, onNew, onResume }: { busy: boolean; onNew: () => void; onResume: (c: string) => void }) {
+  const [c, setC] = useState("");
   return (
     <section className="card"><h2>Welcome</h2>
       <p>About 45 minutes. Quiet room, headset or laptop mic, Chrome or Safari. You can stop and come back any time: every take is saved to the server as you go.</p>
-      <label>Invite code (from the team lead)<input value={inv} onChange={(e) => setInv(e.target.value)} data-testid="invite" autoComplete="off" /></label>
-      <div className="btns"><button className="main" disabled={busy || !inv.trim()} onClick={() => onNew(inv)} data-testid="new">I'm new: start</button></div>
+      <div className="btns"><button className="main" onClick={onNew} data-testid="new">Start</button></div>
       <hr /><p className="small">Already started? Enter your speaker code to continue (also works on another device).</p>
-      <label>Speaker code<input value={c} onChange={(e) => setC(e.target.value)} autoComplete="off" /></label>
-      <div className="btns"><button disabled={busy || !inv.trim() || !c.trim()} onClick={() => onResume(inv, c)}>Continue</button></div>
+      <label>Speaker code<input value={c} onChange={(e) => setC(e.target.value)} autoComplete="off" data-testid="resume-code" /></label>
+      <div className="btns"><button disabled={busy || !c.trim()} onClick={() => onResume(c)}>Continue</button></div>
     </section>);
 }
 

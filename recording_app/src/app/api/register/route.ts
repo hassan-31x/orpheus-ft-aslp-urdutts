@@ -1,5 +1,5 @@
 import { randomBytes } from "node:crypto";
-import { checkInvite, fail, json } from "@/lib/auth";
+import { fail, json } from "@/lib/auth";
 import { head, putObject } from "@/lib/s3";
 import { META } from "@/lib/script";
 export const dynamic = "force-dynamic";
@@ -8,7 +8,6 @@ const slug = (s: string) => s.normalize("NFKD").replace(/[^A-Za-z]/g, "").toLowe
 const clip = (v: unknown, n: number) => String(v ?? "").trim().slice(0, n);
 
 export async function POST(req: Request) {
-  const bad = checkInvite(req); if (bad) return bad;
   try {
     const b = await req.json().catch(() => null);
     if (!b || typeof b !== "object") return json({ ok: false, error: "Bad request" }, 400);

@@ -1,10 +1,9 @@
-import { checkInvite, CODE_RE, fail, json } from "@/lib/auth";
+import { CODE_RE, fail, json } from "@/lib/auth";
 import { getText, head, listAll } from "@/lib/s3";
 export const dynamic = "force-dynamic";
 
 // Server truth for one speaker: who they are, which takes are stored (with ETags), and whether they were finalised.
 export async function GET(req: Request) {
-  const bad = checkInvite(req); if (bad) return bad;
   try {
     const code = (new URL(req.url).searchParams.get("speaker") || "").toLowerCase();
     if (!CODE_RE.test(code)) return json({ ok: false, error: "bad speaker code" }, 400);
