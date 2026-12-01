@@ -1,0 +1,83 @@
+{
+ "emotions": {
+  "neutral": {
+   "ur": "عام",
+   "color": "#6b7280",
+   "cue": "Calm, plain, like reading the news. No feeling in the voice.",
+   "img": "You are telling a friend the time of a train.",
+   "optional": false
+  },
+  "happy": {
+   "ur": "خوش",
+   "color": "#d97706",
+   "cue": "Smile while you speak. Brighter, a little higher and quicker.",
+   "img": "You just got the news you were waiting for.",
+   "optional": false
+  },
+  "sad": {
+   "ur": "اداس",
+   "color": "#2563eb",
+   "cue": "Slower, softer, lower. Heavy and tired. Do not cry through the words.",
+   "img": "You are remembering someone you have lost.",
+   "optional": false
+  },
+  "angry": {
+   "ur": "غصہ",
+   "color": "#dc2626",
+   "cue": "Firm, sharp, forceful. Stress key words. Intense, but do not shout into the mic.",
+   "img": "Someone has broken your trust, again.",
+   "optional": false
+  },
+  "fearful": {
+   "ur": "خوف",
+   "color": "#7c3aed",
+   "cue": "Hushed and shaky, a bit breathy and fast. Hesitant. Still clearly audible.",
+   "img": "You hear footsteps behind you in the dark.",
+   "optional": false
+  },
+  "surprised": {
+   "ur": "حیرت",
+   "color": "#0891b2",
+   "cue": "A sudden jump in pitch, wide-eyed, rising at the end. Short bursts.",
+   "img": "A person you thought was far away walks in.",
+   "optional": false
+  },
+  "excited": {
+   "ur": "جوش",
+   "color": "#db2777",
+   "cue": "Very energetic and fast, loud-ish, rising. Bigger than happy.",
+   "img": "Your team has just scored in the last minute.",
+   "optional": true
+  },
+  "serious": {
+   "ur": "سنجیدہ",
+   "color": "#0f766e",
+   "cue": "Steady, low, measured and formal. No smile, no hurry.",
+   "img": "You are announcing something important to a room.",
+   "optional": true
+  }
+ },
+ "blocks": {
+  "A": "Parallel: neutral words, read in every emotion",
+  "T": "Test sentences (held out from training), read in every emotion",
+  "B": "Emotion-matched: the words fit the emotion",
+  "H": "Hard words (what the model mispronounces)",
+  "P": "Sound coverage (aspirated, retroflex, ق غ خ ص ض ظ, loanwords, numbers, questions)",
+  "L": "Long sentences (steady rhythm, pause only at commas)"
+ },
+ "core": [
+  "neutral",
+  "happy",
+  "sad",
+  "angry",
+  "fearful",
+  "surprised"
+ ],
+ "optional": [
+  "excited",
+  "serious"
+ ],
+ "scriptVersion": "script-v1",
+ "consentVersion": "consent-v1",
+ "consent": "I agree that my voice recordings may be used by our course team to train and evaluate a text-to-speech model and are stored privately by the team. I can ask the team lead to delete them at any time."
+}

@@ -1,0 +1,19 @@
+:root{--fg:#1f2937;--mut:#6b7280;--bd:#e5e7eb;--bg:#f9fafb}
+*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;color:var(--fg);background:var(--bg);line-height:1.5}
+a{color:#2563eb}h1,h2,h3{line-height:1.25}
+.top{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--bd);padding:.5em 1em;display:flex;gap:.8em;align-items:center}
+.top b{white-space:nowrap}.meterbox{flex:1;height:10px;background:#eef0f3;border-radius:5px;overflow:hidden;min-width:60px}.meter{height:100%;width:0;background:#9ca3af;transition:width .05s}
+.chip{font-size:.8em;padding:.15em .6em;border-radius:999px;white-space:nowrap}.chip.ok{background:#dcfce7;color:#166534}.chip.wait{background:#fef3c7;color:#92400e}.chip.bad{background:#fee2e2;color:#991b1b}.chip.off{background:#e5e7eb;color:#374151}
+.pbar{height:6px;background:#eef0f3}.pbar div{height:100%;background:#16a34a}
+main{max-width:860px;margin:0 auto;padding:1em}.card{background:#fff;border:1px solid var(--bd);border-radius:12px;padding:1em 1.2em;margin:1em 0}
+label{display:block;margin:.6em 0 .2em;font-weight:600}label.inline{font-weight:400;display:flex;gap:.5em;align-items:flex-start}label.inline input{width:auto;margin-top:.3em}
+input,select{width:100%;padding:.6em;border:1px solid #d1d5db;border-radius:8px;font:inherit;background:#fff}.row{display:grid;grid-template-columns:1fr 1fr;gap:1em}
+button{font:inherit;padding:.7em 1.2em;border-radius:10px;border:1px solid #d1d5db;background:#fff;cursor:pointer}button:disabled{opacity:.4;cursor:default}
+button.main{background:#2563eb;color:#fff;border-color:#2563eb}button.on{background:#dc2626;border-color:#dc2626}.btns{display:flex;gap:.6em;flex-wrap:wrap;align-items:center;margin-top:.8em}
+.banner{color:#fff;border-radius:12px;padding:.8em 1.2em;margin-top:1em}.banner .en{font-size:1.6em;font-weight:800;letter-spacing:.05em}.banner .ur{font-size:1.5em;line-height:1.8;margin-left:.5em;display:inline-block;vertical-align:middle;font-family:'Noto Nastaliq Urdu','Jameel Noori Nastaleeq',serif}.banner .img{opacity:.9;font-size:.95em}
+.sentence{font-family:'Noto Nastaliq Urdu','Jameel Noori Nastaleeq','Urdu Typesetting',serif;font-size:2.2em;line-height:2.1;text-align:center;padding:.4em 0}
+.small{color:var(--mut);font-size:.9em}.good{color:#15803d}.warn{color:#b45309;font-weight:600}.note{background:#eff6ff;border:1px solid #bfdbfe;border-radius:8px;padding:.5em .8em}
+.tag{background:#e5e7eb;border-radius:6px;padding:0 .5em;font-size:.85em}
+.grid{display:flex;flex-wrap:wrap;gap:3px}.cell{width:14px;height:14px;border:2px solid #d1d5db;border-radius:3px;cursor:pointer;background:#fff}.cell.ok{background:#16a34a;border-color:#16a34a}.cell.wait{background:#f59e0b;border-color:#f59e0b}.cell.rej{background:#dc2626;border-color:#dc2626}.cell.cur{outline:3px solid #111}
+table{border-collapse:collapse;width:100%}td,th{border:1px solid var(--bd);padding:.35em .6em;text-align:left;vertical-align:top}
+@media (max-width:560px){.row{grid-template-columns:1fr}.sentence{font-size:1.8em}.top b{display:none}}
