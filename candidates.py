@@ -195,6 +195,7 @@ def main():
     p.add_argument("--voice", action="append", help="'speaker|gender|style' (repeatable; default: the 3 demo voices)")
     p.add_argument("--emotions", default=",".join(EMOTIONS), help="comma-separated emotion tags to render")
     p.add_argument("--batch-prompts", type=int, default=8, help="prompts decoded together (x takes sequences)")
+    p.add_argument("--index-name", default="index.json", help="index file name (use a different one per Kaggle account when runs share an upload path)")
     p.add_argument("--upload-path", default="eval/step0", help="folder in the Hub repo that receives finished settings")
     p.add_argument("--hours", type=float, default=11.0, help="stop starting new settings after this many hours")
     args = p.parse_args()
@@ -212,7 +213,7 @@ def main():
     rows = [(c, s) for c in conds for s, pr in enumerate(prompts) if pr["emotion"] in ("any", c["emotion"])]
     rows.sort(key=lambda r: len(prompts[r[1]]["text"]))  # similar lengths decode together: less padding and less waiting for the longest
     args.output.mkdir(parents=True, exist_ok=True)
-    index_path = args.output / "index.json"
+    index_path = args.output / args.index_name
     index = read_json(index_path) if index_path.exists() else None
     if index is None:
         index = dict(sentences=[dict(text=r["text"], emotion=r["emotion"], kind=r.get("kind", "")) for r in prompts], conditions=conds,
@@ -294,7 +295,7 @@ def main():
             from huggingface_hub import HfApi
             api = HfApi()
             api.upload_folder(repo_id=args.upload_repo, folder_path=str(args.output), path_in_repo=args.upload_path,
-                              allow_patterns=[f"{name}/*", "index.json"], commit_message=f"step0 candidates: {name}")
+                              allow_patterns=[f"{name}/*", args.index_name], commit_message=f"step0 candidates: {name}")
             print("uploaded", name, flush=True)
 
 
