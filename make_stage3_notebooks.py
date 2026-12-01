@@ -280,6 +280,28 @@ def build_train4():
     return cells
 
 
+TRAIN5_INTRO = """# Urdu Orpheus stage 5: emotion fine-tuning redone from the epoch-7 adapter on the cleaned v8 dataset
+
+**One run, no decisions.** Enable **GPU (T4)** and **Internet**, attach the `HF_TOKEN` secret, then **Save Version > Save & Run All**.
+
+For each epoch in `EPOCHS` (default 11): a short smoke run (skipped when a passing receipt exists), then the full epoch. Epoch 11 starts
+from the finished **epoch-7** adapter (not epoch 10); epochs 12 and 13 continue from the previous one at a lower learning rate. Data:
+`urdu-orpheus-stage4-emotion-data` v8 (repaired text, ASLP pooled into gender voices, longer UrduSER utterances).
+Run one epoch at a time (the default) and score it on the laptop before starting the next. If Kaggle stops the session, run the notebook
+again: finished epochs are skipped and an interrupted one resumes from its last verified checkpoint.
+"""
+
+
+def build_train5():
+    cells = build_train4()
+    cells[0] = md(TRAIN5_INTRO)
+    boot = "".join(cells[1]["source"]).replace("EPOCHS = [8, 9, 10]  # Stage 4: each epoch starts from the previous one; epoch 8 from the finished epoch-7 adapter.",
+                                              "EPOCHS = [11]  # Stage 5: epoch 11 starts from the finished epoch-7 adapter; 12 and 13 from the previous epoch.")
+    assert "EPOCHS = [11]" in boot
+    cells[1] = code(boot)
+    return cells
+
+
 def build_data():
     boot = bootstrap(["stage3_build.py", "build_stage2.py", "stage2_labels.py"])
     boot = replace_once(boot, "EPOCH = 2  # 2 = from UrduTTS epoch 1; 3, 4, ... = from the finished previous stage-2 epoch.",
@@ -302,3 +324,4 @@ if __name__ == "__main__":
     write("kaggle_stage3_data.ipynb", build_data())
     write("kaggle_stage3_train.ipynb", build_train())
     write("kaggle_stage4_train.ipynb", build_train4())
+    write("kaggle_stage5_train.ipynb", build_train5())

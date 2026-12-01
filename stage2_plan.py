@@ -14,7 +14,8 @@ from pathlib import Path
 BASE_SEED = 3407
 # Warm-restart cosine per epoch; later epochs step the peak LR down to consolidate rather than overwrite.
 # Epoch 3 dropped from the planned 7e-5 to 5e-5: epoch 2 at 1e-4 pulled the voice away from clean reading.
-LEARNING_RATES = {2: 1e-4, 3: 5e-5, 4: 3e-5, 5: 2e-5, 6: 4e-5, 7: 2e-5, 8: 4e-5, 9: 3e-5, 10: 2e-5}
+LEARNING_RATES = {2: 1e-4, 3: 5e-5, 4: 3e-5, 5: 2e-5, 6: 4e-5, 7: 2e-5, 8: 4e-5, 9: 3e-5, 10: 2e-5,
+                  11: 2e-5, 12: 1e-5, 13: 5e-6}
 FIRST_EPOCH = 2
 # Every checkpoint is ~2.4 GiB on the Hub (private storage is capped), so from epoch 4 save every 500 steps.
 SAVE_STEPS_FROM_EPOCH4 = 500
@@ -36,6 +37,13 @@ SAVE_STEPS_FROM_EPOCH4 = 500
 STAGE4_FROM_EPOCH = 8
 STAGE4_POINTER = dict(repo_id="hassan-31x/orpheus-urdu-stage2-checkpoints", path="datasets/stage4-v7.json")
 STAGE4_EVAL_STEPS = 100
+# Stage 5 (epochs 11+) redoes the emotion fine-tuning from the EPOCH-7 adapter, not from epoch 10: stage 4 (epochs 8-10, LR 4e-5 down
+# to 2e-5 on v7) raised emotion a little but doubled the rate of long pauses (61% vs 31% of takes with a gap of 0.6 s or more).
+# Data is v8 (stage5_data.py: repaired UrduSER text, transcript/audio agreement filter, ASLP pooled into gender voices, longer UrduSER
+# utterances). Each epoch restarts the warm cosine at a lower peak (2e-5, 1e-5, 5e-6) and is scored on the laptop before the next one starts.
+STAGE5_FROM_EPOCH = 11
+STAGE5_INIT_EPOCH = 7
+STAGE5_POINTER = dict(repo_id="hassan-31x/orpheus-urdu-stage2-checkpoints", path="datasets/stage5-v8.json")
 LOSS_WEIGHTING_FROM_EPOCH = 5
 DATA_V4_FROM_EPOCH = 6
 DATA_V4_POINTER = dict(repo_id="hassan-31x/orpheus-urdu-stage2-checkpoints", path="datasets/stage3-v4.json")
@@ -59,10 +67,15 @@ def run_id(epoch, lr=None):
 
 
 def load_data_pointer(token=None, epoch=None):
-    """The dataset revision published for this epoch: stage 3 (v4) for epochs 6-7, stage 4 (emotion v7) from epoch 8.
+    """The dataset revision published for this epoch: stage 3 (v4) for epochs 6-7, stage 4 (emotion v7) for 8-10, stage 5 (v8) from 11.
     Needs HF_TOKEN read access to the checkpoint repo."""
     from huggingface_hub import hf_hub_download
-    spec = STAGE4_POINTER if epoch is not None and epoch >= STAGE4_FROM_EPOCH else DATA_V4_POINTER
+    if epoch is not None and epoch >= STAGE5_FROM_EPOCH:
+        spec = STAGE5_POINTER
+    elif epoch is not None and epoch >= STAGE4_FROM_EPOCH:
+        spec = STAGE4_POINTER
+    else:
+        spec = DATA_V4_POINTER
     path = hf_hub_download(spec["repo_id"], spec["path"], token=token)
     return json.loads(Path(path).read_text())
 
@@ -82,7 +95,8 @@ def epoch_config(epoch, base, learning_rate=None, data_pointer=None):
         cfg.update(EPOCH2_DATA)
         cfg["init_from_run"] = None
     else:
-        previous = run_id(epoch - 1, LEARNING_RATES.get(epoch - 1))
+        init_epoch = STAGE5_INIT_EPOCH if epoch == STAGE5_FROM_EPOCH else epoch - 1
+        previous = run_id(init_epoch, LEARNING_RATES.get(init_epoch))
         cfg["init_from_run"] = previous
         cfg["init_source"] = None
         if epoch >= 4:

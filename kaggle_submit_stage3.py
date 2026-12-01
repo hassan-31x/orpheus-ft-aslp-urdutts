@@ -13,7 +13,7 @@ import subprocess
 import tempfile
 from pathlib import Path
 
-NOTEBOOKS = {"data": "kaggle_stage3_data.ipynb", "train": "kaggle_stage3_train.ipynb", "train4": "kaggle_stage4_train.ipynb"}
+NOTEBOOKS = {"data": "kaggle_stage3_data.ipynb", "train": "kaggle_stage3_train.ipynb", "train4": "kaggle_stage4_train.ipynb", "train5": "kaggle_stage5_train.ipynb"}
 
 
 def main():
@@ -21,7 +21,7 @@ def main():
     p.add_argument("action", choices=sorted(NOTEBOOKS))
     p.add_argument("--ref", help="40-character commit pushed to GitHub (default: local HEAD)")
     p.add_argument("--epoch", type=int, default=6, help="train: first epoch to run (6, 7 or 8)")
-    p.add_argument("--epochs", default="8,9,10", help="train4: comma-separated stage-4 epochs run back to back (8, 9, 10)")
+    p.add_argument("--epochs", default=None, help="train4/train5: comma-separated epochs run back to back (train4 default 8,9,10; train5 default 11)")
     p.add_argument("--smoke-only", action="store_true", help="data: run only the ~10 minute smoke test, publish nothing")
     p.add_argument("--run-mode", choices=["smoke_then_full", "smoke", "full"], default="smoke_then_full",
                    help="train: 'smoke' runs only the short smoke test (publishes the receipt that lets a later run skip it)")
@@ -41,8 +41,8 @@ def main():
         raise SystemExit(f"Commit {ref} is not on a pushed remote branch; push it first (Kaggle clones from GitHub)")
     notebook = json.loads((repo / NOTEBOOKS[args.action]).read_text(encoding="utf-8"))
     replacements = {"REPO_REF = ": f'REPO_REF = "{ref}"'}
-    if args.action == "train4":
-        replacements["EPOCHS = "] = f"EPOCHS = [{args.epochs}]"
+    if args.action in ("train4", "train5"):
+        replacements["EPOCHS = "] = f"EPOCHS = [{args.epochs or ("11" if args.action == "train5" else "8,9,10")}]"
         replacements["RUN_MODE = "] = f'RUN_MODE = "{args.run_mode}"'
     elif args.action == "train":
         replacements["EPOCH = "] = f"EPOCH = {args.epoch}"
@@ -63,7 +63,7 @@ def main():
         cell["source"] = lines
     if changed != set(replacements):
         raise SystemExit(f"Notebook lines not found: {sorted(set(replacements) - changed)}")
-    kernel = args.kernel or (f"{user}/orpheus-urdu-stage4-train" if args.action == "train4" else f"{user}/orpheus-urdu-stage3-{args.action}")
+    kernel = args.kernel or (f"{user}/orpheus-urdu-stage{4 if args.action == 'train4' else 5}-train" if args.action in ("train4", "train5") else f"{user}/orpheus-urdu-stage3-{args.action}")
     if not kernel.startswith(user + "/"):
         raise SystemExit("Use a notebook owned by the authenticated Kaggle account")
     code_file = NOTEBOOKS[args.action]
