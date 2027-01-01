@@ -17,3 +17,16 @@ button.main{background:#2563eb;color:#fff;border-color:#2563eb}button.on{backgro
 .grid{display:flex;flex-wrap:wrap;gap:3px}.cell{width:14px;height:14px;border:2px solid #d1d5db;border-radius:3px;cursor:pointer;background:#fff}.cell.ok{background:#16a34a;border-color:#16a34a}.cell.wait{background:#f59e0b;border-color:#f59e0b}.cell.rej{background:#dc2626;border-color:#dc2626}.cell.cur{outline:3px solid #111}
 table{border-collapse:collapse;width:100%}td,th{border:1px solid var(--bd);padding:.35em .6em;text-align:left;vertical-align:top}
 @media (max-width:560px){.row{grid-template-columns:1fr}.sentence{font-size:1.8em}.top b{display:none}}
+/* second session: conversations */
+.talk{max-width:640px;padding:1.2em 1.1em 2em}.talk h1{font-size:1.7em;margin:.3em 0}.talk h2{margin:.1em 0;font-size:1.5em}.lead{font-size:1.1em;margin:.3em 0 .8em}.mid{text-align:center}
+.ur,.chat .b,.story p{font-family:var(--nastaliq),'Noto Nastaliq Urdu','Jameel Noori Nastaleeq',serif}.talk h2.ur{line-height:2.1;text-align:right}
+.tips{padding-left:1.2em;margin:.6em 0 1.2em}.tips li{margin:.45em 0}button.big{width:100%;font-size:1.2em;padding:.9em;margin:.4em 0 1em}
+.talkwrap{padding-bottom:12em}.ttop{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--bd);display:flex;align-items:center;gap:.8em;padding:.5em 1em;justify-content:space-between}
+.dots{flex:1;display:flex;gap:3px;min-width:0}.dot{flex:1;min-width:0;height:30px;padding:0;border:0;background:none;position:relative}.dot::after{content:"";position:absolute;inset:11px 0;border-radius:4px;background:#d1d5db}.dot.ok::after{background:#16a34a}.dot.bad::after{background:#dc2626}.dot.cur::after{inset:8px 0;outline:2px solid var(--fg);outline-offset:1px}.dot:disabled{opacity:1}.ttop .chip{white-space:nowrap;flex:none}
+.kind{color:var(--mut);font-size:.9em;margin:.4em 0 0}.how{background:#f3f4f6;border-radius:10px;padding:.6em .8em;margin:.6em 0 1em}
+.chat{display:flex;flex-direction:column;gap:.55em}.chat .b{max-width:82%;align-self:flex-end;background:#eceef1;color:#6b7280;border-radius:14px;padding:.25em .8em .45em;font-size:1em;line-height:2.15;text-align:right}
+.chat .me{align-self:flex-start;max-width:94%;background:#dbeafe;color:#0f2f6b;font-size:1.22em;line-height:2.3;padding:.3em .8em .55em}
+.story p{font-size:1.25em;line-height:2.35;text-align:right;margin:.5em 0}.story .emo{border-inline-start:3px solid #b45309;padding-inline-start:.6em}.story i{color:#b45309;font-style:normal;font-size:.85em}
+.bar{position:fixed;left:0;right:0;bottom:0;background:#fff;border-top:1px solid var(--bd);padding:.6em 1em calc(.8em + env(safe-area-inset-bottom))}.bar>*{max-width:640px;margin-left:auto;margin-right:auto}.bar p{margin:.4em auto}.bar .meterbox{height:6px;flex:none}
+.acts{display:flex;gap:.6em;margin-top:.6em}.acts button{min-height:3.2em}.acts .main{flex:1;font-weight:600}.acts .rec{background:#dc2626;border-color:#dc2626;font-size:1.1em;font-variant-numeric:tabular-nums}.acts .rec.on{background:#111827;border-color:#111827}
+.row-btn{display:block;width:100%;text-align:right;margin:.5em 0;line-height:2}

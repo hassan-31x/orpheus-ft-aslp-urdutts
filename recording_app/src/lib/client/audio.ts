@@ -53,6 +53,7 @@ export class Mic {
 
   get ready() { return !!this.node; }
   async init() {
+    if (this.stream?.getTracks().some((t) => t.readyState === "ended")) this.close(); // a call or another app took the microphone: ask for it again
     if (this.node) { if (this.ctx!.state !== "running") await this.ctx!.resume(); return; }
     this.stream = await navigator.mediaDevices.getUserMedia({ audio: { channelCount: 1, echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
     this.ctx = new AudioContext();
